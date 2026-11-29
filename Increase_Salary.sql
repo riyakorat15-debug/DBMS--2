@@ -1,0 +1,25 @@
+
+CREATE OR REPLACE PROCEDURE INCREASE_SALARY(
+    P_DNO IN NUMBER,
+    P_PERCENT IN NUMBER
+)
+IS
+BEGIN
+    UPDATE STAFF
+    SET Basicpay = Basicpay + (Basicpay * P_PERCENT / 100)
+    WHERE Dno = P_DNO;
+
+    DBMS_OUTPUT.PUT_LINE(
+        SQL%ROWCOUNT || ' Staff Salaries Updated.'
+    );
+
+    COMMIT;
+END;
+/
+
+SET SERVEROUTPUT ON;
+
+BEGIN
+    INCREASE_SALARY(10, 10);
+END;
+/
